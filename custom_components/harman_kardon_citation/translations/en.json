@@ -1,0 +1,262 @@
+{
+  "title": "Harman Kardon Citation",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to a Citation device",
+        "description": "Enter the local IP address or hostname of the Harman Kardon Citation device.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "confirm": {
+        "title": "Set up {name}",
+        "description": "Add {name} at {host}?"
+      },
+      "reconfigure": {
+        "title": "Reconfigure Citation device",
+        "description": "Update the local connection details.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "not_citation": "The device is not a supported Harman Kardon Citation device",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This device is already configured",
+      "cannot_connect": "The discovered device could not be reached",
+      "not_citation": "The discovered device is not a Harman Kardon Citation device",
+      "unique_id_mismatch": "The new address belongs to a different device",
+      "reconfigure_successful": "The device connection was updated"
+    }
+  },
+  "entity": {
+    "button": {
+      "standby": {
+        "name": "Standby"
+      },
+      "next_source": {
+        "name": "Next source"
+      },
+      "refresh_metadata": {
+        "name": "Refresh metadata"
+      }
+    },
+    "binary_sensor": {
+      "night_mode_enabled": {
+        "name": "Night mode enabled"
+      },
+      "night_mode_do_not_disturb": {
+        "name": "Night mode do not disturb"
+      },
+      "microphone_muted": {
+        "name": "Microphone mute reported"
+      },
+      "connection": {
+        "name": "Connection"
+      },
+      "event_listener": {
+        "name": "Event listener"
+      }
+    },
+    "sensor": {
+      "night_mode_display_brightness": {
+        "name": "Night mode display brightness"
+      },
+      "night_mode_max_volume": {
+        "name": "Night mode maximum volume"
+      },
+      "night_mode_start": {
+        "name": "Night mode start"
+      },
+      "night_mode_end": {
+        "name": "Night mode end"
+      },
+      "group": {
+        "name": "Group"
+      },
+      "group_role": {
+        "name": "Group role",
+        "state": {
+          "ungrouped": "Ungrouped",
+          "leader": "Leader",
+          "follower": "Follower",
+          "ambiguous": "Ambiguous",
+          "unknown": "Unknown"
+        }
+      },
+      "stereo_channel": {
+        "name": "Stereo channel",
+        "state": {
+          "left": "Left",
+          "right": "Right",
+          "mono": "Mono"
+        }
+      },
+      "next_alarm": {
+        "name": "Next alarm"
+      },
+      "enabled_alarm_count": {
+        "name": "Enabled alarms"
+      },
+      "alarm_status": {
+        "name": "Alarm status"
+      },
+      "webclient_url": {
+        "name": "Webclient URL"
+      },
+      "main_page_url": {
+        "name": "Main page URL"
+      },
+      "active_timer_count": {
+        "name": "Timers"
+      },
+      "next_timer": {
+        "name": "Next timer"
+      },
+      "clock_offset": {
+        "name": "Clock offset"
+      },
+      "last_successful_contact": {
+        "name": "Last successful contact"
+      }
+    },
+    "number": {
+      "alarm_minimum_volume": {
+        "name": "Alarm minimum volume"
+      },
+      "alarm_snooze_duration": {
+        "name": "Alarm snooze duration"
+      },
+      "display_brightness": {
+        "name": "Display brightness"
+      },
+      "maximum_volume": {
+        "name": "Maximum volume"
+      },
+      "startup_volume": {
+        "name": "Maximum startup volume"
+      }
+    },
+    "switch": {
+      "dab_alarm": {
+        "name": "DAB alarms"
+      },
+      "clock_24_hour": {
+        "name": "24-hour clock"
+      }
+    }
+  },
+  "services": {
+    "create_alarm": {
+      "name": "Create alarm",
+      "description": "Create a native speaker alarm and confirm its stored schedule.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Citation speaker to control."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Alarm name, up to 80 characters."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Speaker-local 24-hour time in HH:MM format."
+        },
+        "repeat": {
+          "name": "Repeat",
+          "description": "Once or daily."
+        }
+      }
+    },
+    "update_alarm": {
+      "name": "Update alarm",
+      "description": "Update a locally created alarm and verify persistence. Google Assistant alarms are not supported.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Citation speaker to control."
+        },
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "The UUID returned by create alarm or reported by the next alarm sensor."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Alarm name, up to 80 characters."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Speaker-local 24-hour time in HH:MM format."
+        },
+        "repeat": {
+          "name": "Repeat",
+          "description": "Once or daily."
+        }
+      }
+    },
+    "remove_alarm": {
+      "name": "Remove alarm",
+      "description": "Remove a locally created alarm and confirm it is absent from stored alerts.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Citation speaker to control."
+        },
+        "alarm_id": {
+          "name": "Alarm ID",
+          "description": "The UUID returned by create alarm or reported by the next alarm sensor."
+        }
+      }
+    },
+    "start_timer": {
+      "name": "Start timer",
+      "description": "Start a native speaker timer and confirm its stored duration and deadline.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Citation speaker."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Timer name, up to 80 characters."
+        },
+        "duration_seconds": {
+          "name": "Duration (seconds)",
+          "description": "Whole seconds from 1 to 86399."
+        }
+      }
+    },
+    "cancel_timer": {
+      "name": "Cancel timer",
+      "description": "Stop and remove one locally owned timer, confirming absence from stored alerts.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Citation speaker."
+        },
+        "timer_id": {
+          "name": "Timer ID",
+          "description": "The timer UUID returned by start_timer or shown on the next-timer sensor."
+        }
+      }
+    }
+  },
+  "issues": {
+    "clock_drift": {
+      "title": "Citation speaker clock is out of sync",
+      "description": "**{device_name}** repeatedly reports a clock offset of approximately **{offset_seconds} seconds**. Positive values mean the speaker is behind Home Assistant; negative values mean it is ahead.\n\nNative alarms use the speaker clock and may sound at a different time than expected. Check the speaker's time synchronization and allow its network access to NTP (UDP port 123). The integration does not change the speaker clock.\n\nThis notice clears automatically when a fresh clock reading is within 30 seconds of Home Assistant."
+    },
+    "connection_unavailable": {
+      "title": "Citation speaker remains unavailable",
+      "description": "Home Assistant has been unable to read reliable state from **{device_name}** for at least five minutes.\n\nCheck the speaker's power and Wi-Fi connection, and confirm its configured IP address. If its address changed, use **Reconfigure** on the integration. A DHCP reservation helps keep the address stable.\n\nHome Assistant retries automatically. This notice clears when a complete state read succeeds. Failure of the optional event listener alone does not trigger this notice."
+    }
+  }
+}

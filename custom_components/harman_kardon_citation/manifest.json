@@ -1,0 +1,21 @@
+{
+  "domain": "harman_kardon_citation",
+  "name": "Harman Kardon Citation",
+  "codeowners": [
+    "@Innoxious"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Innoxious/hk-citation-home-assistant",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Innoxious/hk-citation-home-assistant/issues",
+  "version": "1.0.0",
+  "zeroconf": [
+    {
+      "type": "_googlecast._tcp.local.",
+      "properties": {
+        "md": "*citation*"
+      }
+    }
+  ]
+}

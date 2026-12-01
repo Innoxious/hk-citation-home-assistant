@@ -1,0 +1,88 @@
+create_alarm:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: harman_kardon_citation
+          multiple: false
+    name:
+      selector:
+        text:
+    time:
+      required: true
+      example: "07:30"
+      selector:
+        text:
+    repeat:
+      selector:
+        select:
+          options: ["once", "daily"]
+update_alarm:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: harman_kardon_citation
+          multiple: false
+    alarm_id:
+      required: true
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    time:
+      required: false
+      example: "07:30"
+      selector:
+        text:
+    repeat:
+      selector:
+        select:
+          options: ["once", "daily"]
+remove_alarm:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: harman_kardon_citation
+          multiple: false
+    alarm_id:
+      required: true
+      selector:
+        text:
+start_timer:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: harman_kardon_citation
+          multiple: false
+    name:
+      selector:
+        text:
+    duration_seconds:
+      required: true
+      example: 1800
+      selector:
+        number:
+          min: 1
+          max: 86399
+          step: 1
+          mode: box
+cancel_timer:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: harman_kardon_citation
+          multiple: false
+    timer_id:
+      required: true
+      selector:
+        text:
